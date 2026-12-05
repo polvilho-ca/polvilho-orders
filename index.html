@@ -37,6 +37,7 @@ h1{margin:0 0 6px;text-align:center}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
 .item{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .item b{display:block}.item small{color:var(--mute)}
+.item b .n2{white-space:nowrap}
 .qty{display:flex;align-items:center;gap:10px}
 .qty button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:1.2rem}
 .qty span{min-width:1.5em;text-align:center;font-weight:600}
@@ -52,7 +53,8 @@ input,select,textarea{width:100%;padding:10px;border-radius:10px;border:1px soli
 .item{flex-wrap:nowrap}
 .lhs{display:flex;align-items:center;gap:10px;flex:1 1 0;min-width:0}
 .thumb{width:64px;height:64px;border-radius:10px;object-fit:cover;flex:0 0 auto}
-@media(max-width:430px){.item{gap:8px}.lhs{gap:8px}.thumb{width:50px;height:50px}.right{gap:8px}.pr{font-size:1.3rem}.qty{gap:6px}.qty button{width:32px;height:32px}.qty span{min-width:1.2em}.item b{font-size:.95rem}.item small{font-size:.8rem}}
+@media(max-width:430px){.item b .dot{display:none}.item b .n2{display:block}.item{gap:8px}.lhs{gap:8px}.thumb{width:50px;height:50px}.right{gap:8px}.pr{font-size:1.3rem}.qty{gap:6px}.qty button{width:32px;height:32px}.qty span{min-width:1.2em}.item b{font-size:.95rem}.item small{font-size:.8rem}}
+@media(max-width:340px){.thumb{width:38px;height:38px}.pr{font-size:1.1rem}.right{gap:5px}.qty{gap:3px}.qty button{width:28px;height:28px}.item b{font-size:.9rem}}
 .hero{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;margin:0 0 14px}
 .done{border-color:var(--acc)}.done ul{margin:8px 0;padding-left:20px}.done li{margin:4px 0}.done p{margin:10px 0 0}
 .btn.off{opacity:.45;cursor:not-allowed}
@@ -123,7 +125,7 @@ footer{text-align:center;color:var(--mute);font-size:.85rem;margin-top:18px}
 <button class="btn alt" id="copy">Copy order</button>
 <div class="msg" id="msg" role="alert" aria-live="polite"></div>
 <div class="card done" id="done" hidden></div>
-<footer>Polvilho · Mississauga, Ontario · <a href="https://www.instagram.com/polvilho_cafe/" target="_blank" rel="noopener">@polvilho_cafe</a> · <a href="https://www.facebook.com/marketplace/item/2255944961615025/" target="_blank" rel="noopener">Facebook Marketplace</a> · <a href="https://www.tiktok.com/@polvilho.ca" target="_blank" rel="noopener">TikTok @polvilho.ca</a></footer>
+<footer>Polvilho · Mississauga, Ontario · <a href="https://www.instagram.com/polvilho_cafe/" target="_blank" rel="noopener">@polvilho_cafe</a> · <a href="https://www.facebook.com/profile.php?id=61596792785206" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.tiktok.com/@polvilho.ca" target="_blank" rel="noopener">TikTok @polvilho.ca</a></footer>
 </main>
 <script>
 // ---- Edit these ----
@@ -149,7 +151,14 @@ CONFIG.items.forEach(function(it){
   row.className = "item";
   row.style.padding = "8px 0";
   row.innerHTML = '<div class="lhs"><img class="thumb" alt=""><div><b></b><small></small></div></div><div class="right"><div class="pr"></div><div class="qty"><button type="button" aria-label="Remove one">−</button><span>0</span><button type="button" aria-label="Add one">+</button></div></div>';
-  row.querySelector("b").textContent = it.name;
+  (function(b, name){
+    var parts = name.split(" · ");
+    if(parts.length < 2){ b.textContent = name; return; }
+    var a = document.createElement("span"); a.textContent = parts[0];
+    var d = document.createElement("span"); d.className = "dot"; d.textContent = " · ";
+    var z = document.createElement("span"); z.className = "n2"; z.textContent = parts.slice(1).join(" · ");
+    b.appendChild(a); b.appendChild(d); b.appendChild(z);
+  })(row.querySelector("b"), it.name);
   row.querySelector(".thumb").src = IMG[it.id];
   row.querySelector(".thumb").alt = it.name;
   row.querySelector("small").textContent = it.note;
